@@ -31,9 +31,19 @@ public partial class Player : CharacterBody3D
     private float _pitch = 0.0f;
     private Camera3D _camera;
 
+    [ExportGroup("Weapon")]
+    [Export] public Node3D WeaponHolder;
+
+    private Rifle _currentWeapon;
+
     public override void _Ready()
     {
         _camera = GetNode<Camera3D>("Camera3D");
+        _currentWeapon = GetNodeOrNull<Rifle>("Camera3D/Rifle");
+        if (_currentWeapon != null)
+        {
+            _currentWeapon.Camera = _camera;
+        }
         Input.MouseMode = Input.MouseModeEnum.Captured;
     }
 
@@ -54,6 +64,16 @@ public partial class Player : CharacterBody3D
         if (@event.IsActionPressed("dash"))
         {
             HandleDash();
+        }
+
+        if (@event.IsActionPressed("shoot"))
+        {
+            _currentWeapon?.TryShoot();
+        }
+
+        if (@event.IsActionPressed("reload"))
+        {
+            _currentWeapon?.StartReload();
         }
     }
 
