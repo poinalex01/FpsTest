@@ -30,3 +30,14 @@ project/assembly_name="FpsTest"
 [rendering]
 
 rendering_device/driver.windows="d3d12"
+
+[input]
+move_forward=PackedStringArray("W", "Up")
+move_backward=PackedStringArray("S", "Down")
+move_left=PackedStringArray("A", "Left")
+move_right=PackedStringArray("D", "Right")
+jump=PackedStringArray("Space")
+sprint=PackedStringArray("Shift")
+dash=PackedStringArray("Control", "C")
+shoot=PackedStringArray("MouseButtonLeft")
+reload=PackedStringArray("R")
