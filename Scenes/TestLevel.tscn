@@ -4,6 +4,12 @@
 [ext_resource type="PackedScene" path="res://Scenes/Targets/Target.tscn" id="2_target"]
 [ext_resource type="PackedScene" path="res://Scenes/Targets/TargetMesh.tscn" id="3_targetmesh"]
 
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+size = Vector3(50, 1, 50)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+size = Vector3(50, 10, 1)
+
 [sub_resource type="BoxShape3D" id="FloorShape"]
 size = Vector3(50, 1, 50)
 
@@ -84,9 +90,3 @@ position = Vector3(5, 1, -10)
 
 [node name="Target4" parent="." instance=ExtResource("2_target")]
 position = Vector3(0, 4, -12)
-
-[sub_resource type="BoxMesh" id="BoxMesh_2"]
-size = Vector3(50, 1, 50)
-
-[sub_resource type="BoxMesh" id="BoxMesh_3"]
-size = Vector3(50, 10, 1)
