@@ -1,4 +1,5 @@
 using Godot;
+using Godot.Collections;
 
 public abstract partial class Gun : Node3D
 {
@@ -102,14 +103,14 @@ public abstract partial class Gun : Node3D
         _isReloading = false;
     }
 
-    protected RaycastHit3D RaycastFromCamera()
+    protected Dictionary RaycastFromCamera()
     {
-        if (Camera == null) return new RaycastHit3D();
+        if (Camera == null) return new Dictionary();
 
         var spaceState = GetWorld3D().DirectSpaceState;
         var query = PhysicsRayQueryParameters3D.Create(Camera.GlobalPosition, Camera.GlobalPosition + Camera.GlobalTransform.Basis.Z * -Range);
         query.CollideWithAreas = false;
         query.HitFromInside = true;
-        return spaceState.IntersectRay(query);
+        return (Dictionary)spaceState.IntersectRay(query);
     }
 }

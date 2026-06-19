@@ -1,4 +1,5 @@
 using Godot;
+using Godot.Collections;
 
 public partial class Rifle : Gun
 {
@@ -51,15 +52,15 @@ public partial class Rifle : Gun
         return (forward + right * Mathf.Cos(angle) * distance + up * Mathf.Sin(angle) * distance).Normalized();
     }
 
-    private RaycastHit3D RaycastWithSpread(Vector3 direction)
+    private Dictionary RaycastWithSpread(Vector3 direction)
     {
         var spaceState = GetWorld3D().DirectSpaceState;
         var query = PhysicsRayQueryParameters3D.Create(Camera.GlobalPosition, Camera.GlobalPosition + direction * Range);
         query.CollideWithAreas = false;
-        return spaceState.IntersectRay(query);
+        return (Dictionary)spaceState.IntersectRay(query);
     }
 
-    private void ProcessHit(RaycastHit3D hit, Vector3 direction)
+    private void ProcessHit(Dictionary hit, Vector3 direction)
     {
         if (hit.Count == 0) return;
 
@@ -73,9 +74,9 @@ public partial class Rifle : Gun
             {
                 body.Call("TakeDamage", Damage, hitPos, direction);
             }
-            else if (body.HasMethod("ApplyImpulse"))
+            else if (body is RigidBody3D rigidBody)
             {
-                body.ApplyImpulse(direction * Damage * 2, hitPos - body.GlobalPosition);
+                rigidBody.ApplyImpulse(direction * Damage * 2, hitPos - body.GlobalPosition);
             }
         }
     }
